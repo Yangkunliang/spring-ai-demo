@@ -1,0 +1,33 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: spring-ai-demo
+
+  ai:
+    openai:
+      # 阿里云百炼平台 API Key（从阿里云控制台获取）
+      api-key: ${ALIBABA_QWEN_API_KEY:your-api-key-here}
+      # 阿里云百炼平台的 OpenAI 兼容端点（注意：不要包含 /v1，Spring AI 会自动添加）
+      base-url: ${ALIBABA_QWEN_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode}
+      chat:
+        options:
+          # 使用阿里云百炼平台的 Qwen-Plus 模型
+          model: qwen-plus
+          # 温度系数，控制生成的随机性（0-1，越高越随机）
+          temperature: 0.7
+          # 最大输出 token 数
+          max-tokens: 4096
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+logging:
+  level:
+    org.springframework.ai: DEBUG
+    com.example.demo: DEBUG
