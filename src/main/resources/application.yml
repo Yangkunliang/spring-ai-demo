@@ -6,6 +6,10 @@ spring:
     name: spring-ai-demo
 
   ai:
+    mcp:
+      server:
+        name: Spring-AI-Demo-MCP-Server
+        version: 1.0.0
     openai:
       # 阿里云百炼平台 API Key（从阿里云控制台获取）
       api-key: ${ALIBABA_QWEN_API_KEY:your-api-key-here}
